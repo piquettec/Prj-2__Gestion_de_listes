@@ -11,9 +11,9 @@ if (stristr($_SERVER['HTTP_HOST'], 'local') || (substr($_SERVER['HTTP_HOST'], 0,
 // Selon l'environnement d'exécution (développement ou production)
 if ($blnLocal) {
     $strHost = 'localhost';
-    $strBD = '26_rpni1_P2_charles';
-    $strUser = '26_rpni1_P2_charles';
-    $strPassword = '26_rpni1_P';
+    $strBD = '26_rpni1_P2';
+    $strUser = '26_rpni1_P2';
+    $strPassword = '26_rpni_P2';
     error_reporting(E_ALL);
 } else {
     $strHost = 'timunix3.csfoy.ca';
