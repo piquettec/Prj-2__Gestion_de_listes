@@ -2,8 +2,10 @@
 $niveau = "";
 include($niveau . 'inc/config.inc.php');
 
-$strRequete = 'SELECT id_liste, nom_liste, id_couleur, id_utilisateur 
-                FROM t_liste';
+$strRequete = 'SELECT id_liste, id_utilisateur, nom_liste, t_liste.id_couleur, nom_couleur_fr, hexadecimale, rgb
+                FROM t_liste
+                INNER JOIN t_couleur
+                ON t_liste.id_couleur = t_couleur.id_couleur';
 
 $pdosResultat = $pdoConnexion->prepare($strRequete);
 $pdosResultat->execute();
@@ -11,12 +13,17 @@ $pdosResultat->execute();
 $arrListe = array();
 $ligne = $pdosResultat->fetch();
 
-for ($intCpt = 0; $intCpt < $pdosResultat->rowCount(); $intCpt ++) {
+for ($intCpt = 0; $intCpt < $pdosResultat->rowCount(); $intCpt++) {
     $arrListe[$intCpt]['nom_liste'] = $ligne['nom_liste'];
     $arrListe[$intCpt]['id_couleur'] = $ligne['id_couleur'];
-    $arrListe[$intCpt]['id_utilisateur'] = $ligne['id_utilisateur'];
+    $arrListe[$intCpt]['nom_couleur_fr'] = $ligne['nom_couleur_fr'];
+    $arrListe[$intCpt]['hexadecimale'] = $ligne['hexadecimale'];
+    $arrListe[$intCpt]['rgb'] = $ligne['rgb'];
+
+    $ligne = $pdosResultat->fetch();
 }
 
+$pdosResultat->closeCursor();
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -31,14 +38,25 @@ for ($intCpt = 0; $intCpt < $pdosResultat->rowCount(); $intCpt ++) {
 
 <body>
     <header>
-
+        <h1>Accueil gestionnaire des listes</h1>
     </header>
 
     <h1>Listes</h1>
     <main>
         <div class="liste">
             <ul>
-                <li></li>
+                <?php
+                for ($intCpt = 0; $intCpt < count($arrListe); $intCpt++) { ?>
+                    <li>
+                        <a href="utilisateur/Liste/index.php?id_liste=<?php $arrListe[$intCpt]["nom_liste"]; ?>">
+                            <?php echo $arrListe[$intCpt]["nom_liste"] ?>
+                        </a>
+                        <br>
+                        <?php echo $arrListe[$intCpt]["hexadecimale"] ?>
+
+                        <div class="cercle" style="background-color: #<?php echo $arrListe[$intCpt]['hexadecimale'] ?>"></div>
+                    </li><br>
+                <?php } ?>
             </ul>
         </div>
 
