@@ -24,6 +24,25 @@ for ($intCpt = 0; $intCpt < $pdosResultat->rowCount(); $intCpt++) {
 }
 
 $pdosResultat->closeCursor();
+
+$strRequete = 'SELECT id_item, item, echeance, est_complete, t_item.id_liste, t_liste.id_liste, nom_liste, COUNT(id_item) AS nombre_item
+                FROM t_item
+                INNER JOIN t_liste
+                ON t_item.id_liste = t_liste.id_liste';
+
+$pdosResultat = $pdoConnexion->prepare($strRequete);
+$pdosResultat->execute();
+
+$arrNbrItem = array();
+$ligne = $pdosResultat->fetch();
+
+for ($intCpt = 0; $intCpt < $pdosResultat->rowCount(); $intCpt++) {
+    $arrNbrItem[$intCpt]['id_item'] = $ligne['id_item'];
+    $arrNbrItem[$intCpt]['item'] = $ligne['item'];
+
+    $ligne = $pdosResultat->fetch();
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -43,6 +62,9 @@ $pdosResultat->closeCursor();
 
     <h1>Listes</h1>
     <main>
+        <form action="utilisateur/maj/index.php" method="get">
+            <input type="submit" name="btn_nouveau" value="Nouveau">
+        </form>
         <div class="liste">
             <ul>
                 <?php
@@ -52,10 +74,17 @@ $pdosResultat->closeCursor();
                             <?php echo $arrListe[$intCpt]["nom_liste"] ?>
                         </a>
                         <br>
+                        <?php echo $arrListe[$intCpt]["nom_couleur_fr"] ?>
+                        <br>
                         <?php echo $arrListe[$intCpt]["hexadecimale"] ?>
 
                         <div class="cercle" style="background-color: #<?php echo $arrListe[$intCpt]['hexadecimale'] ?>"></div>
-                    </li><br>
+                    </li>
+                    <form action="utilisateur/maj/index.php" method="get">
+                        <input type="submit" name="btn_modifier" value="Modifier">
+                        <input type="submit" name="btn_suppression" value="Supprimer">
+                    </form>
+                    <br>
                 <?php } ?>
             </ul>
         </div>
