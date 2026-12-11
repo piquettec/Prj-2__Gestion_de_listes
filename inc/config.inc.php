@@ -18,8 +18,8 @@ if ($blnLocal) {
 } else {
     $strHost = 'timunix3.csfoy.ca';
     $strBD='26_rpni1_P2_charles';
-    $strUser = '26_rpni1_P2_charles';
-    $strPassword = '26_rpni_P2';
+    $strUser = '26_pwem_charles';
+    $strPassword = '2535791*T1m';
     error_reporting(E_ALL & ~E_NOTICE);
     }
     

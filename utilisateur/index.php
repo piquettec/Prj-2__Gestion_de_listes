@@ -1,5 +1,5 @@
 <?php
-$niveau = "";
+$niveau = "../";
 include($niveau . 'inc/config.inc.php');
 
 $strRequete = 'SELECT id_liste, id_utilisateur, nom_liste, t_liste.id_couleur, nom_couleur_fr, hexadecimale, rgb
@@ -78,7 +78,7 @@ $pdosResultat->closeCursor();
                 <?php
                 for ($intCpt = 0; $intCpt < count($arrListe); $intCpt++) { ?>
                     <li>
-                        <a href="utilisateur/Liste/index.php?id_liste=<?php $arrListe[$intCpt]["id_liste"]; ?>">
+                        <a href="consulterListe/index.php?id_liste=<?php echo $arrListe[$intCpt]["id_liste"]; ?>">
                             <?php echo $arrListe[$intCpt]["nom_liste"] ?>
                         </a>
                         <br>
@@ -88,9 +88,8 @@ $pdosResultat->closeCursor();
                             $intNbrItem = $arrNbrItem[$arrListe[$intCpt]['id_liste']];
 
                             echo $intNbrItem;
-                            ?>
-
-                            <?php if ($intNbrItem > 1) { ?>
+                            
+                            if ($intNbrItem > 1) { ?>
                                 items
                             <?php } else { ?>
                                 item
@@ -100,7 +99,7 @@ $pdosResultat->closeCursor();
 
                         <div class="cercle" style="background-color: #<?php echo $arrListe[$intCpt]['hexadecimale'] ?>"></div>
                     </li>
-                    <form action="utilisateur/maj/index.php" method="get">
+                    <form action="<?php echo $niveau?>utilisateur/maj/index.php" method="get">
                         <input type="submit" name="btn_modifier" value="Modifier">
                         <input type="submit" name="btn_suppression" value="Supprimer">
                     </form>
