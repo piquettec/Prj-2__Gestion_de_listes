@@ -235,9 +235,9 @@ function ecrireSelected($valeurOption, $nomSelection)
 
             <div class="formulaire-item__nom">
                 <label for="nom">Nom de l'item</label>
-                <input type="text" name="nom" id="nom" placeholder="Nom de l'item" value="<?php echo $strNom; ?>">
+                <input class="formulaire__exemple" type="text" name="nom" id="nom" placeholder="Nom de l'item" value="<?php echo $strNom; ?>">
 
-                <p class="formulaire-indice">
+                <p class="formulaire__indice">
                     Champ obligatoire
                 </p>
 
@@ -249,13 +249,14 @@ function ecrireSelected($valeurOption, $nomSelection)
             </div>
 
             <div class="separateur__formulaire"></div>
-            <fieldset class="formulaire-item__date">
+
+            <fieldset class="formulaire__echeance">
                 <legend>Date d'échéance (facultative)</legend>
 
-                <div class="formulaire-item__dates">
-                    <div class="formulaire-item__champ-date">
+                <div class="formulaire__dates">
+                    <div class="formulaire__champ--date">
                         <label for="jour">Jour</label>
-                        <select name="jour" id="jour">
+                        <select class="menu__deroulant" name="jour" id="jour">
                             <option value="0">JJ</option>
                             <?php for ($intCpt = 1; $intCpt <= 31; $intCpt++) { ?>
                                 <option value="<?php echo $intCpt; ?>"
@@ -265,9 +266,9 @@ function ecrireSelected($valeurOption, $nomSelection)
                             <?php } ?>
                         </select>
                     </div>
-                    <div class="formulaire-item__champ-date">
+                    <div class="formulaire__champ--date">
                         <label for="mois">Mois</label>
-                        <select name="mois" id="mois">
+                        <select class="menu__deroulant" name="mois" id="mois">
                             <option value="0">MM</option>
                             <?php for ($intCpt = 1; $intCpt <= 12; $intCpt++) { ?>
                                 <option value="<?php echo $intCpt; ?>"
@@ -277,9 +278,9 @@ function ecrireSelected($valeurOption, $nomSelection)
                             <?php } ?>
                         </select>
                     </div>
-                    <div class="formulaire-item__champ-date">
+                    <div class="formulaire__champ--date">
                         <label for="annee">Année</label>
-                        <select name="annee" id="annee">
+                        <select class="menu__deroulant" name="annee" id="annee">
                             <option value="0">AAAA</option>
                             <?php for ($intCpt = 2000; $intCpt <= 2050; $intCpt++) { ?>
                                 <option value="<?php echo $intCpt; ?>"
@@ -311,7 +312,7 @@ function ecrireSelected($valeurOption, $nomSelection)
                     Enregistrer les modifications
                 </button>
 
-                <a class="item__bouton item__bouton--supprimer" href="<?php echo $niveau ?>utilisateur/liste/index.php?id_liste=<?php echo $liste_id; ?>">
+                <a class="item__bouton item__bouton--supprimer" href="<?php echo $niveau ?>utilisateur/consulterListe/index.php?id_liste=<?php echo $liste_id; ?>">
                     Annuler les modifications
                 </a>
             </div>
