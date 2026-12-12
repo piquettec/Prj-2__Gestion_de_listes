@@ -7,18 +7,24 @@
  * 1536px (96rem)  - Écrans de bureau - souvent écrans de 24 pouces ou plus
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap");
 
 h1,
 h2,
 h3,
 h4,
 h5,
-h6 {
+h6,
+p,
+.item_bouton,
+.nbr__item, 
+.carte__titre, 
+.carte__echeance, 
+.carte__etat  {
     /* Adapter la famille de polices selon le projet */
     font-family: "Nunito Sans", sans-serif;
     font-size: 1rem;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.5;
 }
 
@@ -80,15 +86,23 @@ h6 {
     }
 
     .item_bouton {
-        font-family: inherit;
         font-size: 1rem;
         font-weight: 700;
     }
 
     .nbr__item {
-        font-family: inherit;
         font-size: 1.5rem;
         font-weight: 700;
+    }
+    
+    .carte__titre {
+        font-size: 1.25rem;
+        font-weight: 700;
+    }
+
+    .carte__echeance,
+    .carte__etat {
+        font-size: 1.2rem;
     }
 }
 
