@@ -73,7 +73,7 @@ $pdosResultat->closeCursor();
         <form action="utilisateur/maj/index.php" method="get">
             <input type="submit" name="btn_nouveau" value="Nouveau">
         </form>
-        <div class="liste">
+        <div class="liste__disponible">
             <ul>
                 <?php
                 for ($intCpt = 0; $intCpt < count($arrListe); $intCpt++) { ?>

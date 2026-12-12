@@ -117,9 +117,8 @@ $pdosResultat->closeCursor();
 
 <body>
     <header class="header">
-
         <div class="header__conteneur">
-            <a class="header__signature"
+            <a class="header__titre"
                 href="<?php echo $niveau; ?>index.php">
                 ListEclaire
             </a>
@@ -135,11 +134,11 @@ $pdosResultat->closeCursor();
         </div>
     </header>
 
-    <main id="main">
-        <a class="carte__bouton" href="<?php echo $niveau ?>utilisateur/index.php">
+    <main id="main" class="liste">
+        <a class="item__bouton bouton__retour" href="<?php echo $niveau ?>utilisateur/index.php">
             Retour
         </a>
-        <h2>Infos de liste</h2>
+
         <?php
         for ($intCpt = 0; $intCpt < count($arrNomListe); $intCpt++) {
             echo $arrNomListe[$intCpt]['nom_liste'] . ' ' . $arrCouleurListe[$intCpt]['hexadecimale'];
@@ -166,33 +165,35 @@ $pdosResultat->closeCursor();
             </svg>
             Ajouter un item
         </a>
+
         <?php
         for ($intCpt = 0; $intCpt < count($arrItem); $intCpt++) { ?>
             <div class="carte <?php if ($arrItem[$intCpt]['est_complete'] == 1) {
                                     echo 'carte--complete';
                                 } ?>">
-                <h2 class="carte__titre">
-                    <?php echo $arrItem[$intCpt]['item']; ?>
-                </h2>
+                <div class="carte_infos">
+                    <h2 class="carte__titre">
+                        <?php echo $arrItem[$intCpt]['item']; ?>
+                    </h2>
 
-                <?php if ($arrItem[$intCpt]['echeance'] != null) { ?>
-                    <p class="carte__echeance">
-                        <?php if ($arrItem[$intCpt]['echeance'] != null) { ?>
-                            Échéance le : <?php echo $arrItem[$intCpt]['echeance']; ?>
+                    <?php if ($arrItem[$intCpt]['echeance'] != null) { ?>
+                        <p class="carte__echeance">
+                            <?php if ($arrItem[$intCpt]['echeance'] != null) { ?>
+                                Échéance le : <?php echo $arrItem[$intCpt]['echeance']; ?>
+                            <?php } else { ?>
+                                Aucune échéance
+                            <?php } ?>
+                        </p>
+                    <?php } ?>
+
+                    <p class="carte_etat">
+                        <?php if ($arrItem[$intCpt]['est_complete'] == 1) { ?>
+                            Terminé
                         <?php } else { ?>
-                            Aucune échéance
+                            En cours
                         <?php } ?>
                     </p>
-                <?php } ?>
-
-                <p class="carte_etat">
-                    <?php if ($arrItem[$intCpt]['est_complete'] == 1) { ?>
-                        Terminé
-                    <?php } else { ?>
-                        En cours
-                    <?php } ?>
-                </p>
-
+                </div>
                 <div class="carte__bouton">
                     <form action="index.php" method="get">
                         <input type="hidden" name="id_liste" value="<?php echo $liste_id; ?>">
@@ -234,7 +235,6 @@ $pdosResultat->closeCursor();
                             Supprimer l'item
                         </button>
                     </form>
-
                 </div>
             </div>
         <?php } ?>
