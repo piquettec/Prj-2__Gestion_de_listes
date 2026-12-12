@@ -7,27 +7,32 @@
  * 1536px (96rem)  - Écrans de bureau - souvent écrans de 24 pouces ou plus
  */
 
-h1, 
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap');
+
+h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
     /* Adapter la famille de polices selon le projet */
-    font-family: 'Open Sans';
-    font-weight: 700;
-    font-style: normal;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
 }
 
 /* Typographie titre mobile */
 @media (min-width: 40rem) {
     h1 {
-        font-size: 2.25rem;
+        font-size: 1.75rem;
+        font-weight: 700;
         line-height: 2.5rem;
     }
 
     h2 {
-        font-size: 1.75rem;
+        font-size: 1.375rem;
+        font-weight: 700;
         line-height: 2rem;
     }
 
@@ -50,17 +55,44 @@ h6 {
         font-size: 1rem;
         line-height: 1.25rem;
     }
+
+    .entete__signature {
+        font-size: 1.75rem;
+        font-weight: 800;
+    }
+
+    .item__nom {
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    .item__echeance {
+        font-size: 0.875rem;
+        font-weight: 400;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        font-family: inherit;
+        font-size: 1rem;
+    }
+
+    .bouton {
+        font-weight: 700;
+    }
 }
 
 /* Typographie titre table */
 @media (min-width: 64rem) {
     h1 {
-        font-size: 3rem;
+        font-size: 2.25rem;
         line-height: 3.5rem;
     }
 
     h2 {
-        font-size: 2.25rem;
+        font-size: 1.625rem;
         line-height: 2.5rem;
     }
 
@@ -82,5 +114,13 @@ h6 {
     h6 {
         font-size: 1rem;
         line-height: 1.25rem;
+    }
+
+    .entete__signature {
+        font-size: 2rem;
+    }
+
+    .item__nom {
+        font-size: 1.125rem;
     }
 }
