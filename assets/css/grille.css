@@ -181,6 +181,7 @@
     box-sizing: border-box;
     text-align: center;
     gap: 10px;
+    margin-top: 4rem;
 }
 
 .footer__courriel {
@@ -235,15 +236,17 @@
 .separateur {
     border: none;
     border-top: 3px solid #1b1b1b;
-    margin: 20px 0;
+    margin-bottom: 20px;
 }
 
 .separateur__formulaire {
     border: none;
     width: 100%;
     border-top: 3px solid #b4b4b4;
-    margin: 10px 0;
+    margin: 30px 0;
 }
+
+/* ------- LISTE -----------  */
 
 .couleur__liste {
     width: 80px;
@@ -259,6 +262,12 @@
     gap: 40px;
     text-decoration: underline;
 }
+
+.nbr__item {
+    margin-bottom: 0px;
+}
+
+/* ------- DIALOG -----------  */
 
 dialog.modal-confirm {
     border: none;
@@ -311,6 +320,8 @@ dialog.modal-confirm::backdrop {
     display: none;
 }
 
+/* ------- RECHERCHE -----------  */
+
 .recherche {
     display: flex;
     align-items: center;
@@ -362,6 +373,8 @@ dialog.modal-confirm::backdrop {
     outline-offset: 2px;
 }
 
+/* ------- FORMULAIRE -----------  */
+
 .formulaire {
     box-sizing: border-box;
     width: 100%;
@@ -370,13 +383,11 @@ dialog.modal-confirm::backdrop {
     border: 5px solid #b4b4b4;
     border-radius: 8px;
     color: #1b1b1b;
-    margin-bottom: 4rem;
 }
 
 .formulaire__nom {
     display: flex;
     flex-direction: column;
-    padding: 28px 0;
     font-family: "Nunito Sans", sans-serif;
 }
 
@@ -440,4 +451,25 @@ dialog.modal-confirm::backdrop {
     flex-direction: row;
     gap: 20px;
     width: 100%;
+}
+
+.menu__deroulant {
+    box-sizing: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    height: 40px;
+    padding: 0 8px;
+    background-color: #ffffff;
+    border: 2px solid #1b1b1b;
+    border-radius: 8px;
+    font-size: 18px;
+    color: #1b1b1b;
+}
+
+.erreur {
+    color: #e12b56;
+    font-size: 18px;
+    margin: 8px 0 0;
 }
