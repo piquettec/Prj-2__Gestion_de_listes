@@ -38,7 +38,7 @@ if (isset($_GET['btn_complete'])) {
     $pdosResultat->closeCursor();
 }
 
-$strRequete = 'SELECT id_item, item, echeance, est_complete, id_liste
+$strRequete = 'SELECT id_item, item, echeance, DATE(echeance) as echeance_date, est_complete, id_liste
                 FROM t_item
                 WHERE id_liste=' . $liste_id . '
                 ORDER BY id_liste DESC';
@@ -53,6 +53,7 @@ for ($intCpt = 0; $intCpt < $pdosResultat->rowCount(); $intCpt++) {
     $arrItem[$intCpt]['id_item'] = $ligne['id_item'];
     $arrItem[$intCpt]['item'] = $ligne['item'];
     $arrItem[$intCpt]['echeance'] = $ligne['echeance'];
+    $arrItem[$intCpt]['echeance_date'] = $ligne['echeance_date'];
     $arrItem[$intCpt]['est_complete'] = $ligne['est_complete'];
     $arrItem[$intCpt]['id_liste'] = $ligne['id_liste'];
 
@@ -146,7 +147,7 @@ $pdosResultat->closeCursor();
             <?php for ($intCpt = 0; $intCpt < count($arrNomListe); $intCpt++) { ?>
                 <div class="couleur__liste" style="background-color: #<?php echo $arrCouleurListe[$intCpt]['hexadecimale'] ?>"></div>
             <?php } ?>
-    
+
             <h1>
                 <?php for ($intCpt = 0; $intCpt < count($arrNomListe); $intCpt++) {
                     echo $arrNomListe[$intCpt]['nom_liste'];
@@ -190,7 +191,7 @@ $pdosResultat->closeCursor();
                     <?php if ($arrItem[$intCpt]['echeance'] != null) { ?>
                         <p class="carte__echeance">
                             <?php if ($arrItem[$intCpt]['echeance'] != null) { ?>
-                                Échéance le : <?php echo $arrItem[$intCpt]['echeance']; ?>
+                                Échéance le : <?php echo $arrItem[$intCpt]['echeance_date']; ?>
                             <?php } else { ?>
                                 Aucune échéance
                             <?php } ?>
@@ -251,8 +252,9 @@ $pdosResultat->closeCursor();
         <?php } ?>
     </main>
 
-    <footer>
-
+    <footer class="footer">
+        <p class="footer__courriel"><a href="mailto:info@tada.ca">info@tada.ca</a></p>
+        <p class="footer__droits">© 2026 tadaInc</p>
     </footer>
 </body>
 

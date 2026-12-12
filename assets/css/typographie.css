@@ -17,12 +17,14 @@ h5,
 h6,
 p,
 .item_bouton,
-.nbr__item, 
-.carte__titre, 
-.carte__echeance, 
+.nbr__item,
+.carte__titre,
+.carte__echeance,
 .carte__etat  {
     /* Adapter la famille de polices selon le projet */
     font-family: "Nunito Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
     font-size: 1rem;
     font-weight: 500;
     line-height: 1.5;
@@ -94,7 +96,7 @@ p,
         font-size: 1.5rem;
         font-weight: 700;
     }
-    
+
     .carte__titre {
         font-size: 1.25rem;
         font-weight: 700;
@@ -103,6 +105,10 @@ p,
     .carte__echeance,
     .carte__etat {
         font-size: 1.2rem;
+    }
+
+    .header__titre {
+        font-size: 4.75rem;
     }
 }
 

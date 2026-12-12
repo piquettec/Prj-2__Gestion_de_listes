@@ -4,10 +4,10 @@
     gap: 20px;
 }
 
-.item__bouton {
+.item__bouton,
+.bouton__retour {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 8px;
     box-sizing: border-box;
     height: 52px;
@@ -17,22 +17,25 @@
     border-radius: 35px;
     text-decoration: none;
     cursor: pointer;
+    font-family: "Nunito Sans", sans-serif;
+    font-weight: 500;
+}
+
+.item__bouton {
+    justify-content: center;
+    background-color: #ffffff;
+    border: 3px solid;
+    border-radius: 35px;
+    cursor: pointer;
 }
 
 .bouton__retour {
-    display: flex;
     width: fit-content;
-    height: 52px;
-    padding: 12px 16px;
     margin-top: 10px;
     justify-content: flex-start;
-    align-items: center;
-    gap: 8px;
     border-radius: 8px;
-    box-sizing: border-box;
     border: 3px solid #afafaf;
     color: #2b71db;
-    text-decoration: none;
 }
 
 .item__bouton--ajouter {
@@ -158,6 +161,22 @@
     box-sizing: border-box;
 }
 
+.footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #20354d;
+    color: #ffffff;
+    height: 140px;
+    padding: 0 24px;
+    box-sizing: border-box;
+}
+
+.footer__courriel {
+    color: white;
+    text-decoration: none;
+}
+
 .header__conteneur {
     display: flex;
     align-items: center;
@@ -168,6 +187,8 @@
 }
 
 .header__titre {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 4.25rem;
     font-weight: 600;
     color: #ffffff;
     text-decoration: none;
