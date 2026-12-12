@@ -373,11 +373,18 @@ dialog.modal-confirm::backdrop {
     margin-bottom: 4rem;
 }
 
-.formulaire-item__nom {
+.formulaire__nom {
     display: flex;
     flex-direction: column;
     padding: 28px 0;
     font-family: "Nunito Sans", sans-serif;
+}
+
+.formulaire-item__nom,
+.formulaire__echeance legend {
+    font-size: 22px;
+    margin-bottom: 10px;
+    font-weight: 700;
 }
 
 .formulaire__exemple {
@@ -398,4 +405,39 @@ dialog.modal-confirm::backdrop {
     color: #696969;
 
     margin: 4px 0 0;
+}
+
+.formulaire__echeance {
+    border: none;
+    padding: 0;
+    margin: 30px 0 0;
+    min-width: 0;
+    font-family: "Nunito Sans", sans-serif;
+}
+
+.formulaire__dates,
+.formulaire__bouton {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    gap: 10px;
+}
+
+.formulaire__dates .formulaire__champ--date,
+.formulaire__bouton .item__bouton  {
+    flex: 1;
+    min-width: 0;
+}
+
+.formulaire__champ--date {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.formulaire__bouton {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    width: 100%;
 }
