@@ -116,12 +116,26 @@ $pdosResultat->closeCursor();
 </head>
 
 <body>
-    <header>
+    <header class="header">
 
+        <div class="header__conteneur">
+            <a class="header__signature"
+                href="<?php echo $niveau; ?>index.php">
+                ListEclaire
+            </a>
+
+            <div class="header__compte">
+                <svg xmlns="http://www.w3.org/2000/svg" width="62" height="62" viewBox="0 0 62 62" fill="none">
+                    <path d="M32 2C28.0603 2 24.1593 2.77597 20.5195 4.28361C16.8797 5.79126 13.5726 8.00104 10.7868 10.7868C5.16071 16.4129 2 24.0435 2 32C2 39.9565 5.16071 47.5871 10.7868 53.2132C13.5726 55.999 16.8797 58.2087 20.5195 59.7164C24.1593 61.224 28.0603 62 32 62C39.9565 62 47.5871 58.8393 53.2132 53.2132C58.8393 47.5871 62 39.9565 62 32C62 28.0603 61.224 24.1593 59.7164 20.5195C58.2087 16.8797 55.999 13.5726 53.2132 10.7868C50.4274 8.00104 47.1203 5.79126 43.4805 4.28361C39.8407 2.77597 35.9397 2 32 2ZM17.21 50.84C18.5 48.14 26.36 45.5 32 45.5C37.64 45.5 45.5 48.14 46.79 50.84C42.5873 54.1866 37.3723 56.006 32 56C26.42 56 21.29 54.08 17.21 50.84ZM51.08 46.49C46.79 41.27 36.38 39.5 32 39.5C27.62 39.5 17.21 41.27 12.92 46.49C9.72896 42.3337 7.99945 37.24 8 32C8 18.77 18.77 8 32 8C45.23 8 56 18.77 56 32C56 37.46 54.14 42.5 51.08 46.49ZM32 14C26.18 14 21.5 18.68 21.5 24.5C21.5 30.32 26.18 35 32 35C37.82 35 42.5 30.32 42.5 24.5C42.5 18.68 37.82 14 32 14ZM32 29C30.8065 29 29.6619 28.5259 28.818 27.682C27.9741 26.8381 27.5 25.6935 27.5 24.5C27.5 23.3065 27.9741 22.1619 28.818 21.318C29.6619 20.4741 30.8065 20 32 20C33.1935 20 34.3381 20.4741 35.182 21.318C36.0259 22.1619 36.5 23.3065 36.5 24.5C36.5 25.6935 36.0259 26.8381 35.182 27.682C34.3381 28.5259 33.1935 29 32 29Z" fill="white" />
+                </svg>
+                <span class="header__texte">
+                    Compte
+                </span>
+            </div>
+        </div>
     </header>
 
     <main id="main">
-        <h1>ListEclaire</h1>
         <a class="carte__bouton" href="<?php echo $niveau ?>utilisateur/index.php">
             Retour
         </a>
@@ -154,10 +168,13 @@ $pdosResultat->closeCursor();
         </a>
         <?php
         for ($intCpt = 0; $intCpt < count($arrItem); $intCpt++) { ?>
-            <div class="carte">
+            <div class="carte <?php if ($arrItem[$intCpt]['est_complete'] == 1) {
+                                    echo 'carte--complete';
+                                } ?>">
                 <h2 class="carte__titre">
                     <?php echo $arrItem[$intCpt]['item']; ?>
                 </h2>
+
                 <?php if ($arrItem[$intCpt]['echeance'] != null) { ?>
                     <p class="carte__echeance">
                         <?php if ($arrItem[$intCpt]['echeance'] != null) { ?>
@@ -167,6 +184,7 @@ $pdosResultat->closeCursor();
                         <?php } ?>
                     </p>
                 <?php } ?>
+
                 <p class="carte_etat">
                     <?php if ($arrItem[$intCpt]['est_complete'] == 1) { ?>
                         Terminé
@@ -174,6 +192,7 @@ $pdosResultat->closeCursor();
                         En cours
                     <?php } ?>
                 </p>
+
                 <div class="carte__bouton">
                     <form action="index.php" method="get">
                         <input type="hidden" name="id_liste" value="<?php echo $liste_id; ?>">
@@ -215,6 +234,7 @@ $pdosResultat->closeCursor();
                             Supprimer l'item
                         </button>
                     </form>
+
                 </div>
             </div>
         <?php } ?>
