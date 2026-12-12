@@ -135,15 +135,20 @@ $pdosResultat->closeCursor();
     </header>
 
     <main id="main" class="liste">
-        <a class="item__bouton bouton__retour" href="<?php echo $niveau ?>utilisateur/index.php">
+        <a class="bouton__retour" href="<?php echo $niveau ?>utilisateur/index.php">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M19 12L6.5 12" stroke-width="2" stroke-linecap="round" stroke="#2B71DB" />
+                <path d="M12 5.5L5.78284 11.7172C5.62663 11.8734 5.62663 12.1266 5.78284 12.2828L12 18.5" stroke-width="2" stroke-linecap="round" stroke="currentColor" />
+            </svg>
             Retour
         </a>
 
-        <?php
-        for ($intCpt = 0; $intCpt < count($arrNomListe); $intCpt++) {
-            echo $arrNomListe[$intCpt]['nom_liste'] . ' ' . $arrCouleurListe[$intCpt]['hexadecimale'];
-        } ?>
-        <h2>Items de la liste</h2>
+        <div class="couleur__liste" style="background-color: #<?php echo $arrCouleurListe[$intCpt]['hexadecimale'] ?>"></div>
+        <h1>
+            <?php for ($intCpt = 0; $intCpt < count($arrNomListe); $intCpt++) {
+                echo $arrNomListe[$intCpt]['nom_liste'];
+            } ?>
+        </h1>
 
         <?php for ($intCpt = 0; $intCpt < count($arrNomListe); $intCpt++) { ?>
             <p class="nbr__item">
@@ -152,12 +157,14 @@ $pdosResultat->closeCursor();
 
                 echo $intNbrItem;
                 if ($intNbrItem > 1) { ?>
-                    items
+                    items totaux
                 <?php } else { ?>
-                    item
+                    item total
                 <?php } ?>
             </p>
         <?php } ?>
+
+        <div class="separateur"></div>
 
         <a class="item__bouton--ajouter item__bouton" href="<?php echo $niveau ?>utilisateur/maj/index.php?id_item=<?php echo $arrItem[$intCpt]["id_item"]; ?>&id_liste=<?php echo $liste_id; ?>">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">

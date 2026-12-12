@@ -4,8 +4,7 @@
     gap: 20px;
 }
 
-.item__bouton,
-.bouton__retour {
+.item__bouton {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -18,6 +17,21 @@
     border-radius: 35px;
     text-decoration: none;
     cursor: pointer;
+}
+
+.bouton__retour {
+    display: flex;
+    width: fit-content;
+    height: 52px;
+    padding: 12px 16px;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    box-sizing: border-box;
+    border: 3px solid #afafaf;
+    color: #2b71db;
+    text-decoration: none;
 }
 
 .item__bouton--ajouter {
@@ -75,11 +89,6 @@
 .item__bouton--supprimer:active {
     color: #b10003;
     background-color: #d8d8d8;
-}
-
-.bouton__retour {
-    border: #b4b4b4;
-    color: #2b71db;
 }
 
 .item__icone {
@@ -177,4 +186,17 @@
 .header__texte {
     font-size: 22px;
     line-height: 28px;
+}
+
+.separateur {
+    border: none;
+    border-top: 3px solid #1b1b1b;
+    margin: 20px 0;
+}
+
+.couleur_liste {
+    width: 80px;
+    height: 80px;
+    background-color: #3b82f6;
+    border-radius: 50%;
 }
