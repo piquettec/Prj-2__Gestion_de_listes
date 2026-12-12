@@ -142,13 +142,17 @@ $pdosResultat->closeCursor();
             </svg>
             Retour
         </a>
-
-        <div class="couleur__liste" style="background-color: #<?php echo $arrCouleurListe[$intCpt]['hexadecimale'] ?>"></div>
-        <h1>
-            <?php for ($intCpt = 0; $intCpt < count($arrNomListe); $intCpt++) {
-                echo $arrNomListe[$intCpt]['nom_liste'];
-            } ?>
-        </h1>
+        <div class="liste__titre">
+            <?php for ($intCpt = 0; $intCpt < count($arrNomListe); $intCpt++) { ?>
+                <div class="couleur__liste" style="background-color: #<?php echo $arrCouleurListe[$intCpt]['hexadecimale'] ?>"></div>
+            <?php } ?>
+    
+            <h1>
+                <?php for ($intCpt = 0; $intCpt < count($arrNomListe); $intCpt++) {
+                    echo $arrNomListe[$intCpt]['nom_liste'];
+                } ?>
+            </h1>
+        </div>
 
         <?php for ($intCpt = 0; $intCpt < count($arrNomListe); $intCpt++) { ?>
             <p class="nbr__item">
