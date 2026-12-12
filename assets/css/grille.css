@@ -7,7 +7,7 @@
 .item__bouton,
 .bouton__retour,
 .recherche__bouton,
-.champ_recherche {
+.champ__recherche {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -23,14 +23,6 @@
     font-weight: 500;
 }
 
-.item__bouton {
-    justify-content: center;
-    background-color: #ffffff;
-    border: 3px solid;
-    border-radius: 35px;
-    cursor: pointer;
-}
-
 .bouton__retour {
     width: fit-content;
     margin-top: 10px;
@@ -43,6 +35,7 @@
 .item__bouton--ajouter {
     color: #fff;
     background-color: #1b1b1b;
+    justify-content: center;
 }
 
 .item__bouton--ajouter:hover,
@@ -58,6 +51,7 @@
 
 .item__bouton--completer {
     color: #2b71db;
+    justify-content: center;
 }
 
 .item__bouton--completer:hover,
@@ -74,6 +68,7 @@
 .item__bouton--modifier,
 .item__bouton--annuler {
     color: #1b1b1b;
+    justify-content: center;
 }
 
 .item__bouton--modifier:hover,
@@ -94,6 +89,7 @@
 
 .item__bouton--supprimer {
     color: #e12b56;
+    justify-content: center;
 }
 
 .item__bouton--supprimer:hover,
@@ -242,6 +238,13 @@
     margin: 20px 0;
 }
 
+.separateur__formulaire {
+    border: none;
+    width: 100%;
+    border-top: 3px solid #b4b4b4;
+    margin: 10px 0;
+}
+
 .couleur__liste {
     width: 80px;
     height: 80px;
@@ -315,21 +318,21 @@ dialog.modal-confirm::backdrop {
     width: 100%;
 }
 
-.champ_recherche {
+.champ__recherche {
     width: 100%;
-    border: 2px solid #1B1B1B;
+    border: 2px solid #1b1b1b;
 }
 
 .recherche__icone {
     width: 24px;
     height: 24px;
-    color: #1B1B1B;
+    color: #1b1b1b;
 }
 
 .recherche__exemple {
     border: none;
     line-height: 24px;
-    color: #1B1B1B;
+    color: #1b1b1b;
     font-family: "Nunito Sans", sans-serif;
 }
 
@@ -341,20 +344,58 @@ dialog.modal-confirm::backdrop {
     outline: none;
 }
 
-.champ_recherche:focus {
-    outline: 2px solid #2B71DB;
+.champ__recherche:focus {
+    outline: 2px solid #2b71db;
     outline-offset: 2px;
 }
 
 .recherche__bouton {
-    color: #1B1B1B;
-    border: 2px solid #1B1B1B;
+    color: #1b1b1b;
+    border: 2px solid #1b1b1b;
     font-weight: 600;
     font-size: 22px;
     cursor: pointer;
 }
 
 .recherche__bouton:focus {
-    outline: 2px solid #2B71DB;
+    outline: 2px solid #2b71db;
     outline-offset: 2px;
+}
+
+.formulaire {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 30px 20px;
+    background-color: #ffffff;
+    border: 5px solid #b4b4b4;
+    border-radius: 8px;
+    color: #1b1b1b;
+    margin-bottom: 4rem;
+}
+
+.formulaire-item__nom {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 0;
+    font-family: "Nunito Sans", sans-serif;
+}
+
+.formulaire__exemple {
+    box-sizing: border-box;
+    width: 100%;
+    height: 52px;
+    padding: 0 14px;
+    margin-top: 6px;
+    background-color: #ffffff;
+    border: 2px solid #1b1b1b;
+    border-radius: 8px;
+    font-size: 22px;
+}
+
+.formulaire__indice {
+    font-size: 16px;
+    letter-spacing: 0.32px;
+    color: #696969;
+
+    margin: 4px 0 0;
 }
