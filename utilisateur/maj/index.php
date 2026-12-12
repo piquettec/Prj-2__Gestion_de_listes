@@ -233,8 +233,8 @@ function ecrireSelected($valeurOption, $nomSelection)
             <input type="hidden" name="id_item" value="<?php echo $idItem; ?>">
             <input type="hidden" name="id_liste" value="<?php echo $liste_id; ?>">
 
-            <div class="formulaire-item__nom">
-                <label for="nom">Nom de l'item</label>
+            <div class="formulaire__nom">
+                <label class="formulaire-item__nom" for="nom">Nom de l'item</label>
                 <input class="formulaire__exemple" type="text" name="nom" id="nom" placeholder="Nom de l'item" value="<?php echo $strNom; ?>">
 
                 <p class="formulaire__indice">
