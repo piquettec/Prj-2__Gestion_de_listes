@@ -1,4 +1,4 @@
-.item__actions {
+.carte__bouton {
     display: flex;
     align-items: center;
     gap: 20px;
@@ -9,34 +9,71 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-
     box-sizing: border-box;
     height: 52px;
     padding: 12px 16px;
-
     background-color: #FFFFFF;
-    border: 2px solid currentColor;
+    border: 2px solid;
     border-radius: 35px;
-
-    font-size: 22px;
-    font-weight: 400;
-    line-height: 28px;
     text-decoration: none;
-    white-space: nowrap;
-
     cursor: pointer;
+}
+
+.item__bouton--ajouter {
+    color: #fff;
+    background-color: #1B1B1B;
+}
+
+.item__bouton--ajouter:hover {
+    color: #1B1B1B;
+    background-color: #fff;
+}
+
+.item__bouton--ajouter:active {
+    color: #1B1B1B;
+    background-color: #D8D8D8;
 }
 
 .item__bouton--completer {
     color: #2B71DB;
 }
 
+.item__bouton--completer:hover {
+    color: #fff;
+    background-color: #2B71DB;
+}
+
+.item__bouton--completer:active {
+    color: #002AB5;
+    background-color: #D8D8D8;
+}
+
 .item__bouton--modifier {
     color: #1B1B1B;
 }
 
+.item__bouton--modifier:hover {
+    color: #fff;
+    background-color: #1B1B1B;
+}
+
+.item__bouton--modifier:active {
+    color: #fff;
+    background-color: #D8D8D8;
+}
+
 .item__bouton--supprimer {
     color: #E12B56;
+}
+
+.item__bouton--supprimer:hover {
+    color: #fff;
+    background-color: #E12B56;
+}
+
+.item__bouton--supprimer:active {
+    color: #B10003;
+    background-color: #D8D8D8;
 }
 
 .item__icone {
