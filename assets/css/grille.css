@@ -5,7 +5,9 @@
 }
 
 .item__bouton,
-.bouton__retour {
+.bouton__retour,
+.recherche__bouton,
+.champ_recherche {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -43,7 +45,8 @@
     background-color: #1b1b1b;
 }
 
-.item__bouton--ajouter:hover {
+.item__bouton--ajouter:hover,
+.item__bouton--ajouter:focus {
     color: #1b1b1b;
     background-color: #fff;
 }
@@ -57,7 +60,8 @@
     color: #2b71db;
 }
 
-.item__bouton--completer:hover {
+.item__bouton--completer:hover,
+.item__bouton--completer:focus {
     color: #fff;
     background-color: #2b71db;
 }
@@ -73,7 +77,11 @@
 }
 
 .item__bouton--modifier:hover,
-.item__bouton--annuler:hover {
+.item__bouton--annuler:hover,
+.recherche__bouton:hover,
+.item__bouton--modifier:focus,
+.item__bouton--annuler:focus,
+.recherche__bouton:focus {
     color: #fff;
     background-color: #1b1b1b;
 }
@@ -88,7 +96,8 @@
     color: #e12b56;
 }
 
-.item__bouton--supprimer:hover {
+.item__bouton--supprimer:hover,
+.item__bouton--supprimer:focus {
     color: #fff;
     background-color: #e12b56;
 }
@@ -191,6 +200,8 @@
     color: #ffffff;
     margin: 0;
 }
+
+/* ------- HEADER -----------  */
 
 .header__conteneur {
     display: flex;
@@ -295,4 +306,55 @@ dialog.modal-confirm::backdrop {
     background: #e7f5ff;
     color: #1864ab;
     display: none;
+}
+
+.recherche {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.champ_recherche {
+    width: 100%;
+    border: 2px solid #1B1B1B;
+}
+
+.recherche__icone {
+    width: 24px;
+    height: 24px;
+    color: #1B1B1B;
+}
+
+.recherche__exemple {
+    border: none;
+    line-height: 24px;
+    color: #1B1B1B;
+    font-family: "Nunito Sans", sans-serif;
+}
+
+.recherche__exemple::placeholder {
+    color: #757575;
+}
+
+.recherche__exemple:focus {
+    outline: none;
+}
+
+.champ_recherche:focus {
+    outline: 2px solid #2B71DB;
+    outline-offset: 2px;
+}
+
+.recherche__bouton {
+    color: #1B1B1B;
+    border: 2px solid #1B1B1B;
+    font-weight: 600;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.recherche__bouton:focus {
+    outline: 2px solid #2B71DB;
+    outline-offset: 2px;
 }
