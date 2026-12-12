@@ -116,7 +116,7 @@ $pdosResultat->closeCursor();
                 </div>
 
                 <p id="dialogDesc" class="modal-body">
-                    Êtes-vous sûr de vouloir supprimer cet élément ? Cette action est irréversible.
+                    Êtes-vous sûr de vouloir supprimer cet item ? Cette action est irréversible.
                 </p>
 
                 <div class="modal-footer">

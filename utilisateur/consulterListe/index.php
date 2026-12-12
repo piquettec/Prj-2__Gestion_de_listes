@@ -97,7 +97,7 @@ $arrNbrItem = array();
 $ligne = $pdosResultat->fetch();
 
 for ($intCpt = 0; $intCpt < $pdosResultat->rowCount(); $intCpt++) {
-    $arrNbrItem[$arrItem[$intCpt]['id_liste']] = $ligne['nombre_item'];
+    $arrNbrItem[$ligne['id_liste']] = $ligne['nombre_item'];
 
     $ligne = $pdosResultat->fetch();
 }
@@ -132,10 +132,10 @@ $pdosResultat->closeCursor();
         for ($intCpt = 0; $intCpt < count($arrItem); $intCpt++) { ?>
             <ul>
                 <li>
-                    <?php echo $arrNomListe[$intCpt]['id_liste'] ?>
+                    <?php echo $arrItem[$intCpt]['id_item'] ?>
                 </li>
                 <li>
-                    <?php echo $arrNomListe[$intCpt]['nom_liste']; ?>
+                    <?php echo $arrItem[$intCpt]['item']; ?>
                 </li>
                 <?php if ($arrItem[$intCpt]['echeance'] != null) { ?>
                     <li>
@@ -152,21 +152,22 @@ $pdosResultat->closeCursor();
                 <input type="hidden" name="id_item" value="<?php echo $arrItem[$intCpt]['id_item']; ?>">
                 <input type="hidden" name="est_complete" value="<?php echo $arrItem[$intCpt]['est_complete']; ?>">
                 <?php if ($arrItem[$intCpt]['est_complete'] == 1) { ?>
-                    <input type="submit" name="btn_complete" value="À compléter">
+                    <input class="item__bouton--completer" type="submit" name="btn_complete" value="À compléter">
                 <?php } else { ?>
-                    <input type="submit" name="btn_complete" value="Complété">
+                    <input class="item__bouton--completer" type="submit" name="btn_complete" value="Complété">
                 <?php } ?>
             </form>
-
+            
+            <a class="item__bouton--modifier" href="<?php echo $niveau ?>utilisateur/maj/index.php?id_item=<?php echo $arrItem[$intCpt]["id_item"]; ?>&id_liste=<?php echo $liste_id; ?>">
+                Éditer l'item
+            </a>
+            
             <form action="index.php" method="get">
                 <input type="hidden" name="id_liste" value="<?php echo $liste_id; ?>">
                 <input type="hidden" name="id_item" value="<?php echo $arrItem[$intCpt]['id_item']; ?>">
-                <input type="submit" name="btn_suppression" value="Supprimer l'item">
+                <input class="item__bouton--supprimer" type="submit" name="btn_suppression" value="Supprimer l'item">
             </form>
 
-            <a href="<?php echo $niveau ?>utilisateur/maj/index.php?id_item=<?php echo $arrItem[$intCpt]["id_item"]; ?>&id_liste=<?php echo $liste_id; ?>">
-                Éditer l'item
-            </a>
         <?php } ?>
         <br>
         <br>
