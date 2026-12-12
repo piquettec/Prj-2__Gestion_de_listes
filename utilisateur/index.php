@@ -107,24 +107,6 @@ $pdosResultat->closeCursor();
                 <?php } ?>
             </ul>
         </div>
-
-        <dialog id="confirmDialog" class="modal-confirm" aria-labelledby="dialogTitle" aria-describedby="dialogDesc">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <span aria-hidden="true" style="font-size: 1.5rem;">⚠️</span>
-                    <h2 id="dialogTitle">Confirmer la suppression</h2>
-                </div>
-
-                <p id="dialogDesc" class="modal-body">
-                    Êtes-vous sûr de vouloir supprimer cet item ? Cette action est irréversible.
-                </p>
-
-                <div class="modal-footer">
-                    <button type="button" id="cancelBtn" class="btn">Annuler</button>
-                    <button type="button" id="confirmBtn" class="btn btn-danger">Supprimer définitivement</button>
-                </div>
-            </div>
-        </dialog>
     </main>
 
     <footer>

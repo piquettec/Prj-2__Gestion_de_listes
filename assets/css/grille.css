@@ -67,16 +67,19 @@
     background-color: #d8d8d8;
 }
 
-.item__bouton--modifier {
+.item__bouton--modifier,
+.item__bouton--annuler {
     color: #1b1b1b;
 }
 
-.item__bouton--modifier:hover {
+.item__bouton--modifier:hover,
+.item__bouton--annuler:hover {
     color: #fff;
     background-color: #1b1b1b;
 }
 
-.item__bouton--modifier:active {
+.item__bouton--modifier:active,
+.item__bouton--annuler:active {
     color: #fff;
     background-color: #d8d8d8;
 }
@@ -241,4 +244,55 @@
     align-items: center;
     gap: 40px;
     text-decoration: underline;
+}
+
+dialog.modal-confirm {
+    border: none;
+    border-radius: 10px;
+    padding: 0;
+    max-width: 440px;
+    width: 90%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    color: var(--text);
+}
+
+dialog.modal-confirm::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
+}
+
+.modal-content {
+    padding: 1.5rem;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.modal-body {
+    margin-bottom: 1.5rem;
+    color: #444;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+#statusMessage {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border-radius: 6px;
+    background: #e7f5ff;
+    color: #1864ab;
+    display: none;
 }
