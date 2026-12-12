@@ -121,13 +121,34 @@ $pdosResultat->closeCursor();
     </header>
 
     <main id="main">
-        <h1>N'oublie pas le tofu!</h1>
+        <h1>ListEclaire</h1>
+        <a class="carte__bouton" href="<?php echo $niveau ?>utilisateur/index.php">
+            Retour
+        </a>
         <h2>Infos de liste</h2>
         <?php
         for ($intCpt = 0; $intCpt < count($arrNomListe); $intCpt++) {
             echo $arrNomListe[$intCpt]['nom_liste'] . ' ' . $arrCouleurListe[$intCpt]['hexadecimale'];
         } ?>
         <h2>Items de la liste</h2>
+
+        <?php for ($intCpt = 0; $intCpt < count($arrNomListe); $intCpt++) { ?>
+            <p class="nbr__item">
+                <?php
+                $intNbrItem = $arrNbrItem[$arrNomListe[$intCpt]['id_liste']];
+
+                echo $intNbrItem;
+                if ($intNbrItem > 1) { ?>
+                    items
+                <?php } else { ?>
+                    item
+                <?php } ?>
+            </p>
+        <?php } ?>
+
+        <a class="item__bouton--ajouter item__bouton" href="<?php echo $niveau ?>utilisateur/maj/index.php?id_item=<?php echo $arrItem[$intCpt]["id_item"]; ?>&id_liste=<?php echo $liste_id; ?>">
+            Ajouter un item
+        </a>
         <?php
         for ($intCpt = 0; $intCpt < count($arrItem); $intCpt++) { ?>
             <ul>
@@ -147,37 +168,29 @@ $pdosResultat->closeCursor();
                 </li>
 
             </ul>
-            <form action="index.php" method="get">
-                <input type="hidden" name="id_liste" value="<?php echo $liste_id; ?>">
-                <input type="hidden" name="id_item" value="<?php echo $arrItem[$intCpt]['id_item']; ?>">
-                <input type="hidden" name="est_complete" value="<?php echo $arrItem[$intCpt]['est_complete']; ?>">
-                <?php if ($arrItem[$intCpt]['est_complete'] == 1) { ?>
-                    <input class="item__bouton--completer" type="submit" name="btn_complete" value="À compléter">
-                <?php } else { ?>
-                    <input class="item__bouton--completer" type="submit" name="btn_complete" value="Complété">
-                <?php } ?>
-            </form>
-            
-            <a class="item__bouton--modifier" href="<?php echo $niveau ?>utilisateur/maj/index.php?id_item=<?php echo $arrItem[$intCpt]["id_item"]; ?>&id_liste=<?php echo $liste_id; ?>">
-                Éditer l'item
-            </a>
-            
-            <form action="index.php" method="get">
-                <input type="hidden" name="id_liste" value="<?php echo $liste_id; ?>">
-                <input type="hidden" name="id_item" value="<?php echo $arrItem[$intCpt]['id_item']; ?>">
-                <input class="item__bouton--supprimer" type="submit" name="btn_suppression" value="Supprimer l'item">
-            </form>
+            <div class="carte__bouton">
+                <form action="index.php" method="get">
+                    <input type="hidden" name="id_liste" value="<?php echo $liste_id; ?>">
+                    <input type="hidden" name="id_item" value="<?php echo $arrItem[$intCpt]['id_item']; ?>">
+                    <input type="hidden" name="est_complete" value="<?php echo $arrItem[$intCpt]['est_complete']; ?>">
+                    <?php if ($arrItem[$intCpt]['est_complete'] == 1) { ?>
+                        <input class="item__bouton--completer item__bouton" type="submit" name="btn_complete" value="À compléter">
+                    <?php } else { ?>
+                        <input class="item__bouton--completer item__bouton" type="submit" name="btn_complete" value="Complété">
+                    <?php } ?>
+                </form>
 
+                <a class="item__bouton--modifier item__bouton" href="<?php echo $niveau ?>utilisateur/maj/index.php?id_item=<?php echo $arrItem[$intCpt]["id_item"]; ?>&id_liste=<?php echo $liste_id; ?>">
+                    Éditer l'item
+                </a>
+
+                <form action="index.php" method="get">
+                    <input type="hidden" name="id_liste" value="<?php echo $liste_id; ?>">
+                    <input type="hidden" name="id_item" value="<?php echo $arrItem[$intCpt]['id_item']; ?>">
+                    <input class="item__bouton--supprimer item__bouton" type="submit" name="btn_suppression" value="Supprimer l'item">
+                </form>
+            </div>
         <?php } ?>
-        <br>
-        <br>
-        <a href="maj/index.php?id_liste=<?php echo $liste_id; ?>">
-            Ajouter un item
-        </a>
-        <br>
-        <a href="<?php echo $niveau ?>utilisateur/index.php">
-            Retour
-        </a>
     </main>
 
     <footer>

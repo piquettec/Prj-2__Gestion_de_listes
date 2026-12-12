@@ -79,7 +79,15 @@ h6 {
         font-size: 1rem;
     }
 
-    .bouton {
+    .item_bouton {
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .nbr__item {
+        font-family: inherit;
+        font-size: 1.5rem;
         font-weight: 700;
     }
 }
