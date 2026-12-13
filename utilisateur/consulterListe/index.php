@@ -137,7 +137,7 @@ $pdosResultat->closeCursor();
     </header>
 
     <main id="main" class="liste">
-        <a class="bouton__retour" href="<?php echo $niveau ?>utilisateur/index.php">
+        <a class="bouton__retour" href="<?php echo $niveau ?>index.php">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <path d="M19 12L6.5 12" stroke-width="2" stroke-linecap="round" stroke="#2B71DB" />
                 <path d="M12 5.5L5.78284 11.7172C5.62663 11.8734 5.62663 12.1266 5.78284 12.2828L12 18.5" stroke-width="2" stroke-linecap="round" stroke="currentColor" />
@@ -289,8 +289,8 @@ $pdosResultat->closeCursor();
     </main>
 
     <footer class="footer">
-        <a class="footer__courriel" href="mailto:info@tada.ca">info@tada.ca</a>
-        <p class="footer__droits">© 2026 tadaInc</p>
+        <a class="footer__courriel" href="mailto:ListEclaire@gmail.com">ListEclaire@gmail.com</a>
+        <p class="footer__droits">© 2026 ListEclaire</p>
     </footer>
 </body>
 
